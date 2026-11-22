@@ -120,8 +120,7 @@ src/
 
 ## Aturan bisnis utama
 
-Lengkapnya ada di [`docs/ERD.md`](docs/ERD.md). 
-Ringkasnya:
+Lengkapnya ada di [`docs/ERD.md`](docs/ERD.md). Ringkasnya:
 
 - Alur status tugas: `todo → in_progress → review → done` (lompat status ditolak).
 - Tugas hanya dapat dikerjakan bila sudah ditugaskan ke minimal satu anggota.
