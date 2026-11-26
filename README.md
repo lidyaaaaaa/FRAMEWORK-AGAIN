@@ -128,3 +128,8 @@ Lengkapnya ada di [`docs/ERD.md`](docs/ERD.md). Ringkasnya:
 - Tim yang masih memiliki proyek tidak dapat dihapus; menghapus proyek ikut menghapus tugasnya.
 - Anggota yang masih punya tugas aktif (belum `done`) tidak dapat dihapus, dipindah, atau dikeluarkan dari tim.
 - Penugasan terakhir pada tugas `in_progress` / `review` tidak dapat dilepas.
+
+### Pengujian API dengan PowerShell / HTTP Client
+
+- Skrip [`test-api.ps1`](test-api.ps1) tersedia untuk menguji endpoint API secara lokal.
+- Request contoh juga tersedia pada file [`task-management.http`](task-management.http).
