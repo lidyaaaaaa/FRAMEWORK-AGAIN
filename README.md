@@ -133,3 +133,10 @@ Lengkapnya ada di [`docs/ERD.md`](docs/ERD.md). Ringkasnya:
 
 - Skrip [`test-api.ps1`](test-api.ps1) tersedia untuk menguji endpoint API secara lokal.
 - Request contoh juga tersedia pada file [`task-management.http`](task-management.http).
+
+Catatan:
+
+- Saat `NODE_ENV=development`, aplikasi juga menyalakan `synchronize` sehingga tabel dibuat otomatis. Untuk mencoba alur migrasi, jalankan `migration:run` pada database yang masih kosong **sebelum** menjalankan aplikasi pertama kali.
+- Di luar development (`NODE_ENV=production`), `synchronize` mati dan skema hanya berubah lewat migrasi.
+- Jika muncul error `port is already allocated` pada port `5434` saat menjalankan `docker compose up -d`, pastikan tidak ada container PostgreSQL lain yang aktif, atau ubah port sisi kiri pada `docker-compose.yml` (misalnya `5435:5432`) serta sesuaikan `DB_PORT` di `.env`.
+- Jika `npm run migration:run` gagal terhubung (`ECONNREFUSED`), tunggu beberapa detik setelah `docker compose up -d` hingga container database selesai inisialisasi sebelum menjalankan ulang migrasi.
